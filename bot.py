@@ -74,9 +74,12 @@ async def update_custom_thumbnail(event, media_id):
             os.remove(thumb_local)
 
 
-# Button click handler ("Change Thumbnail")
-@bot.on(events.CallbackQuery(from_users=ADMIN_ID))
+# Button click handler ("Change Thumbnail") - Fixed!
+@bot.on(events.CallbackQuery())
 async def handle_callback(event):
+    if event.sender_id != ADMIN_ID:
+        return
+
     data = event.data.decode("utf-8")
     if data.startswith("edit_thumb:"):
         media_id = data.split(":", 1)[1]
